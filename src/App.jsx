@@ -458,15 +458,16 @@ function Hero() {
                 animationDelay: "0.2s",
                 display: "flex",
                 alignItems: "center",
+                flexWrap: "wrap",
                 gap: 4,
               }}
             >
               <span style={{ color: tokens.textFaint }}>$</span>&nbsp;
               <span>Machine Learning</span>
               <span style={{ color: tokens.textFaint }}> /</span>
-              <span> Computer Vision</span>
+              <span> Data</span>
               <span style={{ color: tokens.textFaint }}> /</span>
-              <span> Python</span>
+              <span> Backend</span>
               <span
                 style={{
                   display: "inline-block",
@@ -491,9 +492,9 @@ function Hero() {
                 animationDelay: "0.3s",
               }}
             >
-              Python developer specializing in Machine Learning and Computer Vision.
-              Building practical AI solutions — from satellite image segmentation
-              to predictive modeling and data-driven applications.
+              Python engineer working across machine learning, data and backend development.
+              Building practical solutions — from satellite image segmentation and predictive
+              modeling to data-driven web applications.
             </p>
 
             <div
@@ -593,7 +594,7 @@ function Hero() {
                 PyTorch
               </FloatingBadge>
               <FloatingBadge bottom={20} left={-30} delay="0.9s">
-                CV
+                Backend
               </FloatingBadge>
               <FloatingBadge bottom={-10} right={10} delay="1.2s">
                 Deep Learning
@@ -638,7 +639,7 @@ function StatsRow() {
     { value: "3.64", label: "GPA / 4.00", sub: "Astana Int'l University" },
     { value: "2025", label: "Best Student", sub: "AIU-Fest Award" },
     { value: "390h", label: "ML Program", sub: "Tech Orda Certified" },
-    { value: "5+", label: "Projects", sub: "ML & Computer Vision" },
+    { value: "5+", label: "Projects", sub: "ML, Data & Backend" },
   ];
 
   return (
@@ -673,6 +674,21 @@ function About() {
     { icon: "📡", title: "Bachelor's Thesis", desc: "Urban Area Segmentation from Satellite Imagery using Deep Learning" },
   ];
 
+  const education = [
+    {
+      school: "Astana IT University (AITU)",
+      degree: "Master's in Applied Artificial Intelligence",
+      period: "Sep 2026 – Present",
+      badge: "In progress",
+    },
+    {
+      school: "Astana International University",
+      degree: "Bachelor of Information Technology",
+      period: "2022 – 2026",
+      badge: "GPA: 3.64 / 4.00",
+    },
+  ];
+
   return (
     <SectionWrapper id="about">
       <Container>
@@ -689,14 +705,16 @@ function About() {
               }
             />
             <p style={{ color: tokens.textMuted, lineHeight: 1.9, marginBottom: "1.5rem" }}>
-              I am an Information Technology graduate from Astana International University, specializing in Machine Learning, 
-              Computer Vision, and Data Analytics. My work focuses on developing practical AI solutions, 
-              building machine learning models, and extracting meaningful insights from data to solve real-world problems.
+              I am an Information Technology graduate from Astana International University and a
+              Master's student in Applied AI at Astana IT University. I work across Machine Learning,
+              Computer Vision, Data Analytics and backend development, building practical solutions,
+              training models, and turning data into insights that solve real-world problems.
             </p>
             <p style={{ color: tokens.textMuted, lineHeight: 1.9, marginBottom: "2rem" }}>
-              I have experience working with Python, data analysis, statistical modeling, and machine learning techniques. 
-              My graduation project focused on applying hybrid U-Net and DeepLab-inspired architectures for semantic 
-              segmentation of urban areas in satellite imagery, combining deep learning with geospatial analysis for practical applications.
+              I have experience with Python, SQL, data analysis, machine learning, web application
+              backends, and deployment with Docker and Linux. My graduation project applied hybrid
+              U-Net and DeepLab-inspired architectures to semantic segmentation of urban areas in
+              satellite imagery, combining deep learning with geospatial analysis.
             </p>
 
             <div
@@ -710,28 +728,40 @@ function About() {
               <div className="section-label" style={{ marginBottom: "1rem" }}>
                 Education
               </div>
-              <div className="font-display" style={{ fontWeight: 700, fontSize: "1.1rem" }}>
-                Astana International University
-              </div>
-              <div style={{ color: tokens.textMuted, fontSize: 14, marginTop: 4 }}>
-                Bachelor of Information Technology · 2022–2026
-              </div>
-              <div
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 8,
-                  marginTop: "0.75rem",
-                  background: "rgba(0,221,180,0.07)",
-                  border: `1px solid ${tokens.border}`,
-                  borderRadius: 6,
-                  padding: "4px 12px",
-                }}
-              >
-                <span className="font-mono" style={{ fontSize: 12, color: tokens.cyan }}>
-                  GPA: 3.64 / 4.00
-                </span>
-              </div>
+
+              {education.map((e, i) => (
+                <div
+                  key={e.school}
+                  style={{
+                    paddingTop: i === 0 ? 0 : "1rem",
+                    marginTop: i === 0 ? 0 : "1rem",
+                    borderTop: i === 0 ? "none" : `1px solid ${tokens.border}`,
+                  }}
+                >
+                  <div className="font-display" style={{ fontWeight: 700, fontSize: "1.1rem" }}>
+                    {e.school}
+                  </div>
+                  <div style={{ color: tokens.textMuted, fontSize: 14, marginTop: 4 }}>
+                    {e.degree} · {e.period}
+                  </div>
+                  <div
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 8,
+                      marginTop: "0.75rem",
+                      background: "rgba(0,221,180,0.07)",
+                      border: `1px solid ${tokens.border}`,
+                      borderRadius: 6,
+                      padding: "4px 12px",
+                    }}
+                  >
+                    <span className="font-mono" style={{ fontSize: 12, color: tokens.cyan }}>
+                      {e.badge}
+                    </span>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
 
@@ -778,22 +808,22 @@ function Experience() {
       period: "Jan 2026 – May 2026",
       type: "Industry",
       points: [
-        "Developed and evaluated ML models in Python using Scikit-learn",
+        "Developed, trained and evaluated ML models in Python using PyTorch and Scikit-learn",
         "Applied classification, regression, and ensemble learning techniques",
         "Conducted feature engineering and model evaluation",
-        "Built practical machine learning projects and predictive models",
+        "Prepared datasets and automated data processing workflows",
       ],
     },
     {
       role: "Mathematics Teacher",
       company: "AIPLUS",
-      period: "Nov 2024 – Present",
+      period: "Nov 2024 – Jul 2026",
       type: "Teaching",
       points: [
-        "Teaching mathematics and preparing students for UNT examinations",
-        "Developing analytical and logical thinking in students",
-        "Creating personalized learning plans based on student performance",
-        "Adapting complex quantitative concepts into accessible explanations",
+        "Taught mathematics and prepared school students for NIS, UNT (ENT), BIL and other exams",
+        "Tracked student results in Excel and Power BI to find weak topics and adapt lessons",
+        "Created personalized learning plans based on student performance",
+        "Turned complex quantitative concepts into clear, accessible explanations",
       ],
     },
   ];
@@ -804,7 +834,7 @@ function Experience() {
         <SectionHeader
           label="// experience"
           title="Where I've worked"
-          subtitle="Professional experience in machine learning, mathematics, and applied problem-solving."
+          subtitle="Professional experience in machine learning, data analysis, and teaching mathematics."
         />
 
         <div style={{ display: "flex", flexDirection: "column", gap: "2rem" }}>
@@ -883,8 +913,8 @@ function Projects() {
     {
       title: "FLL Schedule Optimizer",
       description:
-        "Web application for automated competition schedule generation with constraint handling and conflict resolution.",
-      tags: ["Python", "Flask", "Optimization", "Web App"],
+        "Flask backend web application for automated competition schedule generation with constraint handling and conflict resolution.",
+      tags: ["Python", "Flask", "Backend", "Optimization", "Web App"],
       github: "https://github.com/Erezhep/fll-schedule-optimizer",
       featured: false,
       icon: "📅",
@@ -915,7 +945,7 @@ function Projects() {
         <SectionHeader
           label="// projects"
           title="Things I've built"
-          subtitle="A selection of ML and Computer Vision projects — from satellite imagery to predictive modeling."
+          subtitle="A selection of ML, Computer Vision and backend projects — from satellite imagery to predictive modeling and web apps."
         />
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "1.5rem" }}>
@@ -1001,12 +1031,20 @@ function Skills() {
       skills: ["Machine Learning", "Deep Learning", "Computer Vision", "Neural Networks", "Image Segmentation"],
     },
     {
-      name: "Frameworks",
-      skills: ["PyTorch", "Scikit-learn", "Flask", "Pandas", "NumPy"],
+      name: "Frameworks & Libraries",
+      skills: ["PyTorch", "Scikit-learn", "Pandas", "NumPy"],
     },
     {
-      name: "Engineering",
-      skills: ["Python", "SQL", "Docker", "Git", "Linux"],
+      name: "Data",
+      skills: ["Python", "SQL", "PostgreSQL", "Excel", "Power BI"],
+    },
+    {
+      name: "Backend",
+      skills: ["Flask", "REST APIs", "Web Applications"],
+    },
+    {
+      name: "Deployment & Tools",
+      skills: ["Docker", "Linux", "Git", "Vercel"],
     },
   ];
 
@@ -1016,7 +1054,7 @@ function Skills() {
         <SectionHeader
           label="// skills"
           title="Technical stack"
-          subtitle="Tools and technologies I use to build ML and Python systems."
+          subtitle="Tools and technologies I use to build ML, data and backend systems."
         />
 
         <div style={{ display: "flex", flexDirection: "column", gap: "2.5rem" }}>
@@ -1093,8 +1131,8 @@ function Contact() {
             />
 
             <p style={{ color: tokens.textMuted, lineHeight: 1.8, marginBottom: "2rem" }}>
-              I am open to junior opportunities, and research collaborations
-              in Machine Learning, Data Analyst, Computer Vision, and Python development.
+              I am open to junior opportunities and research collaborations in Machine Learning,
+              Data Analytics, Computer Vision, and backend Python development.
             </p>
 
             <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
@@ -1160,11 +1198,11 @@ function Contact() {
               Open to opportunities
             </h3>
 
-            <ul style={{ marginTop: "1.25rem", display: "flex", flexDirection: "column", gap: "0.8rem", color: tokens.textMuted }}>
-              <li>› Data Analyst</li>
+            <ul style={{ marginTop: "1.25rem", display: "flex", flexDirection: "column", gap: "0.8rem", color: tokens.textMuted, listStyle: "none" }}>
               <li>› Junior ML Engineer</li>
+              <li>› Data Analyst</li>
+              <li>› Backend / Python Development</li>
               <li>› Computer Vision Projects</li>
-              <li>› Python Development</li>
             </ul>
 
             <div style={{ marginTop: "2rem", color: tokens.textMuted, fontSize: 14 }}>
@@ -1183,7 +1221,7 @@ function Footer() {
       <Container>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "1rem" }}>
           <span className="font-mono" style={{ fontSize: 12, color: tokens.textFaint }}>
-            © 2026 Bekarys Erezhep · ML & Computer Vision
+            © 2026 Bekarys Erezhep · ML, Data & Backend
           </span>
 
           <div style={{ display: "flex", gap: "1.5rem" }}>
@@ -1191,7 +1229,7 @@ function Footer() {
               { label: "GitHub", href: "https://github.com/Erezhep" },
               { label: "LinkedIn", href: "https://www.linkedin.com/in/bekarys-erezhep-b21786267" },
               { label: "Email", href: "mailto:bekaryserezep05@gmail.com" },
-              { label: "Telegram", href: "https://t.me/your_username" },
+              { label: "Telegram", href: "https://t.me/Bekarys_Askaruly" },
             ].map((l) => (
               <a
                 key={l.label}
