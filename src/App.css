@@ -362,6 +362,38 @@ h3 {
   margin-bottom: 6px;
 }
 
+.sub-title.small {
+  font-size: 18px;
+  margin-top: 40px;
+  margin-bottom: 12px;
+}
+
+.certs {
+  display: grid;
+  gap: 10px;
+}
+
+.certs li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 16px;
+}
+
+.cert-name {
+  font-weight: 500;
+}
+
+.cert-by {
+  grid-row: 2;
+  color: var(--stone);
+  font-size: 15px;
+}
+
+.certs .dates {
+  grid-column: 2;
+  grid-row: 1;
+}
+
 .cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

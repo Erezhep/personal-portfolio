@@ -14,7 +14,7 @@ import irisImg from "./assets/projects/iris.jpg";
 const links = {
   email: "mailto:bekaryserezep05@gmail.com",
   github: "https://github.com/Erezhep",
-  linkedin: "https://www.linkedin.com/in/bekarys-erezhep-b21786267",
+  linkedin: "https://www.linkedin.com/in/bekarys-askaruly-b21786267",
   telegram: "https://t.me/Bekarys_Askaruly",
   cv: "/CV_Bekarys_Erezhep.pdf",
 };
@@ -207,7 +207,13 @@ const education = [
 const recognition = [
   "Best Student award, AIU-Fest 2025",
   "3rd place, Republican Olympiad",
-  "Machine Learning Professional certificate, 390 hours (Tech Orda / ITechResearch, 2026)",
+];
+
+const certificates = [
+  { name: "Machine Learning, 390 hours", by: "Tech Orda program at ITechResearch, Astana Hub", year: "2026" },
+  { name: "The Bits and Bytes of Networking", by: "Google, Coursera", year: "2024" },
+  { name: "Django backend development", by: "Udemy", year: "2024" },
+  { name: "Python Advanced", by: "Stepik", year: "2023" },
 ];
 
 const skills = [
@@ -363,6 +369,16 @@ export default function App() {
           </ol>
           <ul className="plain-list">
             {recognition.map((r) => <li key={r}>{r}</li>)}
+          </ul>
+          <h3 className="sub-title small">Certificates</h3>
+          <ul className="certs">
+            {certificates.map((c) => (
+              <li key={c.name}>
+                <span className="cert-name">{c.name}</span>
+                <span className="cert-by">{c.by}</span>
+                <span className="dates">{c.year}</span>
+              </li>
+            ))}
           </ul>
         </Section>
 
