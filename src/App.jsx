@@ -152,6 +152,15 @@ const smallProjects = [
 
 const experience = [
   {
+    role: "Researcher (master's thesis)",
+    place: "Astana IT University",
+    where: "Astana",
+    dates: "Sep 2026 – present",
+    points: [
+      "Building a decision support model for venture investors: machine learning estimates of startup progression combined with Monte Carlo portfolio simulation. Supervisor: A. Kuatbayeva, PhD.",
+    ],
+  },
+  {
     role: "Machine learning intern",
     place: "ITechResearch, Astana Hub",
     where: "Remote",
@@ -159,18 +168,24 @@ const experience = [
     points: [
       "Trained and evaluated classification, regression and ensemble models in scikit-learn and deep learning models in PyTorch.",
       "Prepared image datasets for computer vision tasks and automated preprocessing in Python.",
-      "Feature engineering and model evaluation: validation splits, metric choice and error analysis.",
     ],
   },
   {
-    role: "Mathematics teacher",
+    role: "Mathematics teacher, part-time",
     place: "Aiplus",
     where: "Astana",
-    dates: "Nov 2024 – Jul 2026",
+    dates: "Nov 2024 – present",
     points: [
-      "Prepared school students for the NIS, UNT and BIL entrance exams.",
-      "Tracked results in Excel and Power BI to find weak topics and adapt lessons.",
+      "Prepare school students for the NIS, UNT and BIL entrance exams.",
+      "Track results in Excel and Power BI to find weak topics and adapt lessons.",
     ],
+  },
+  {
+    role: "IT support intern",
+    place: "Kumkol, KazMunayGas",
+    where: "Kazakhstan",
+    dates: "Apr – Jun 2024",
+    points: ["Provided technical support to company employees."],
   },
 ];
 
@@ -235,9 +250,10 @@ export default function App() {
               someone can actually use.
             </p>
             <p className="intro">
-              Master's student in Applied AI at Astana IT University. Before that:
-              a degree in Information Technology, an ML internship at
-              ITechResearch, and almost two years of teaching mathematics.
+              Master's student and researcher in Applied AI at Astana IT
+              University. Before that: a degree in Information Technology, an ML
+              internship at ITechResearch, and two years of teaching mathematics,
+              which I still do part-time.
             </p>
             <p className="status">Looking for a junior ML or data role in Astana or remote.</p>
             <ul className="hero-links">
