@@ -1,5 +1,15 @@
 import "./App.css";
 import profileImage from "./assets/profile.jpg";
+import segmentationImage from "./assets/segmentation.jpg";
+import fllImage from "./assets/fll-schedule.jpg";
+import houseImg from "./assets/projects/house.jpg";
+import medicalImg from "./assets/projects/medical.jpg";
+import heartImg from "./assets/projects/heart.jpg";
+import titanicImg from "./assets/projects/titanic.jpg";
+import mnistImg from "./assets/projects/mnist.jpg";
+import svmImg from "./assets/projects/svm.jpg";
+import irisImg from "./assets/projects/iris.jpg";
+
 
 const links = {
   email: "mailto:bekaryserezep05@gmail.com",
@@ -11,13 +21,21 @@ const links = {
 
 const projects = [
   {
-    title: "Urban area segmentation from satellite imagery",
+    title: "Building segmentation from satellite imagery",
     meta: "2026, bachelor's thesis",
-    stack: "PyTorch, U-Net, DeepLabV3+",
+    stack: "PyTorch, segmentation_models_pytorch, Albumentations, Streamlit",
+    figure: {
+      src: segmentationImage,
+      alt: "Three panels: a satellite image of an industrial area, the true building mask in white on black, and the model's predicted buildings highlighted in orange over the same image",
+      caption: "Left to right: satellite image, true building mask, model prediction (orange).",
+      width: 1592,
+      height: 520,
+    },
     text: [
-      "Semantic segmentation of built-up urban areas in satellite images. I trained and compared U-Net and DeepLabV3+-based architectures in PyTorch and evaluated how well each one separates urban areas from the rest of the scene.",
+      "Finds every building in a satellite image, pixel by pixel. I used the Massachusetts Buildings dataset, cut the 1500×1500 images into 256×256 patches with augmentation, and built a hybrid model: a pretrained ResNet encoder, the ASPP block from DeepLabV3+ and a U-Net-style decoder.",
+      "After 50 epochs the model reaches IoU 0.66 and Dice 0.79 on validation, and a mean IoU of 0.71 on the test images. A small Streamlit app runs the model on new images.",
     ],
-    link: { label: "Code on GitHub", href: "https://github.com/Erezhep/satellite-image-segmentation" },
+    links: [{ label: "Code on GitHub", href: "https://github.com/Erezhep/satellite-image-segmentation" }],
   },
   {
     title: "Hospital readmission prediction",
@@ -27,25 +45,108 @@ const projects = [
       "Predicts whether a diabetic patient returns to hospital within 30 days, using the UCI Diabetes 130-US Hospitals dataset with more than 100,000 hospital encounters.",
       "We cleaned and encoded the data, handled the class imbalance and compared several models, building the pipeline step by step through branches and pull requests. The result runs as a Streamlit app.",
     ],
-    link: null,
+    links: [],
   },
   {
     title: "FLL schedule optimizer",
     meta: "2025",
-    stack: "Python, Flask, Pandas",
+    stack: "Python, Flask, Pandas, Bootstrap",
+    figure: {
+      src: fllImage,
+      width: 1344,
+      height: 984,
+      alt: "The app's result page: a schedule table for project judging, split into Day 1 and Day 2, with time slots and team names in two rooms",
+      caption: "A real result page: the schedule the app built from a sample Excel file of 25 teams.",
+    },
     text: [
-      "A web app that turns team data from an Excel file into a robotics competition schedule, with constraint handling and conflict resolution.",
+      "A web app for FIRST LEGO League organisers: it turns team data from an Excel file into a competition schedule, with constraint handling and conflict resolution, and exports the result.",
     ],
-    link: { label: "Code on GitHub", href: "https://github.com/Erezhep/fll-schedule-optimizer" },
+    links: [
+      { label: "Live demo", href: "https://beka2005.pythonanywhere.com/" },
+      { label: "Code on GitHub", href: "https://github.com/Erezhep/fll-schedule-optimizer" },
+    ],
   },
   {
     title: "Decision support for venture investors",
     meta: "2026–2028, master's thesis, in progress",
     stack: "Python, scikit-learn, Monte Carlo simulation",
+    pipeline: [
+      { step: "Startup data", note: "funding rounds, sector, investors, exits" },
+      { step: "ML model", note: "chance of reaching the next round" },
+      { step: "Monte Carlo", note: "thousands of simulated portfolios" },
+      { step: "Risk picture", note: "range of returns, VaR, CVaR" },
+    ],
+    links: [],
     text: [
       "An investor usually sees one average expected return. My thesis combines machine learning estimates of how likely a startup is to reach its next funding round with Monte Carlo simulation of a whole portfolio, to show the full range of outcomes and the risk of loss (VaR, CVaR).",
     ],
-    link: null,
+  },
+];
+
+
+const smallProjects = [
+  {
+    title: "House price prediction",
+    img: houseImg,
+    alt: "Scatter plot of predicted against actual house prices, points close to the diagonal line",
+    text: "Linear, polynomial and Ridge regression on 545 houses, with EDA and feature engineering. Ridge keeps the error at about 17% (MAPE).",
+    stack: "scikit-learn, Pandas",
+    href: "https://github.com/Erezhep/house-price-prediction",
+  },
+  {
+    title: "Medical cost prediction",
+    img: medicalImg,
+    alt: "Scatter plot of insurance charges against age, showing three separate bands of patients",
+    text: "Predicts insurance charges. Plain linear regression gives R² 0.77; a pipeline with degree-2 polynomial features, scaling and Ridge raises it to 0.86 and cuts the mean error to $2,787.",
+    stack: "scikit-learn, Seaborn",
+    href: "https://github.com/Erezhep/ML-Projects/tree/main/02-Medical-Cost-Prediction",
+  },
+  {
+    title: "Titanic survival: one tree against ensembles",
+    img: titanicImg,
+    alt: "Decision tree diagram splitting Titanic passengers by sex, class and age",
+    text: "The same data with four models: decision tree 79.9%, random forest 78.8%, XGBoost 81.6%, stacking 80% accuracy.",
+    stack: "scikit-learn, XGBoost",
+    href: "https://github.com/Erezhep/ML-Projects/tree/main/05-Decision-Tree-Titanic",
+  },
+  {
+    title: "Heart disease prediction",
+    img: heartImg,
+    alt: "Confusion matrix and ROC curve of the heart disease classifier",
+    text: "Logistic regression on clinical data, checked with a confusion matrix and ROC curve: 90% accuracy, F1 0.91.",
+    stack: "scikit-learn",
+    href: "https://github.com/Erezhep/ML-Projects/tree/main/03-Heart-Disease-Prediction",
+  },
+  {
+    title: "Handwritten digits with a CNN",
+    img: mnistImg,
+    alt: "A handwritten digit 7 from the MNIST test set that the model classified correctly",
+    text: "A small convolutional network on MNIST: 99.0% accuracy on the 10,000 test images.",
+    stack: "Keras, CNN",
+    href: "https://github.com/Erezhep/ML-Projects/tree/main/01-MNIST-Digit-Classification",
+  },
+  {
+    title: "SVM kernels and sleep disorders",
+    img: svmImg,
+    alt: "3D plot showing how a kernel lifts two mixed classes so a plane can separate them",
+    text: "Visual experiments with how kernels separate data that a straight line can't, then an SVM for sleep disorders: 84% accuracy with default settings, 89% after tuning C and gamma.",
+    stack: "scikit-learn, Matplotlib",
+    href: "https://github.com/Erezhep/ML-Projects/tree/main/07-SVM-Sleep-Disorder",
+  },
+  {
+    title: "Iris classification with k-NN",
+    img: irisImg,
+    alt: "Scatter plot of iris flowers by sepal length and width, coloured by species",
+    text: "k-nearest neighbours on the Iris dataset, with a check of how the number of neighbours changes accuracy.",
+    stack: "scikit-learn",
+    href: "https://github.com/Erezhep/ML-Projects/tree/main/04-KNN-Classifier-Iris-Data",
+  },
+  {
+    title: "SMS spam filter",
+    img: null,
+    text: "Naive Bayes on 5,500 SMS messages: 98.4% accuracy, and it catches 89% of spam with almost no false alarms.",
+    stack: "scikit-learn, NLP",
+    href: "https://github.com/Erezhep/ML-Projects/tree/main/06-Naive-Bayes-SMS-Spam",
   },
 ];
 
@@ -163,20 +264,55 @@ export default function App() {
               <article className="project" key={p.title}>
                 <h3>{p.title}</h3>
                 <p className="meta">{p.meta}</p>
+                {p.figure && (
+                  <figure className="project-figure">
+                    <img src={p.figure.src} alt={p.figure.alt} width={p.figure.width} height={p.figure.height} loading="lazy" />
+                    <figcaption>{p.figure.caption}</figcaption>
+                  </figure>
+                )}
+                {p.pipeline && (
+                  <figure className="pipeline">
+                    <ol>
+                      {p.pipeline.map((st) => (
+                        <li key={st.step}>
+                          <strong>{st.step}</strong>
+                          <span>{st.note}</span>
+                        </li>
+                      ))}
+                    </ol>
+                    <figcaption>How the model is planned to work. It is in development.</figcaption>
+                  </figure>
+                )}
                 {p.text.map((t, i) => (
                   <p className="project-text" key={i}>{t}</p>
                 ))}
                 <p className="stack">{p.stack}</p>
-                {p.link && (
-                  <a className="text-link" href={p.link.href}>{p.link.label}</a>
+                {p.links.length > 0 && (
+                  <ul className="project-links">
+                    {p.links.map((l) => (
+                      <li key={l.href}><a className="text-link" href={l.href}>{l.label}</a></li>
+                    ))}
+                  </ul>
                 )}
               </article>
             ))}
           </div>
-          <p className="more">
-            Smaller classification and regression exercises are in{" "}
-            <a className="text-link" href="https://github.com/Erezhep/ML-Projects">ML-Projects on GitHub</a>.
-          </p>
+          <h3 className="sub-title">Smaller projects</h3>
+          <p className="intro">Exercises from my ML training, each on a different algorithm. All code is on GitHub.</p>
+          <ul className="cards">
+            {smallProjects.map((c) => (
+              <li className="card" key={c.title}>
+                <a className="card-link" href={c.href}>
+                  {c.img && (
+                    <img src={c.img} alt={c.alt} width="960" height="720" loading="lazy" />
+                  )}
+                  <h4>{c.title}</h4>
+                </a>
+                <p>{c.text}</p>
+                <p className="stack">{c.stack}</p>
+              </li>
+            ))}
+          </ul>
         </Section>
 
         <Section id="experience" title="Experience">
