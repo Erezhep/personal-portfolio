@@ -17,6 +17,7 @@ const links = {
   linkedin: "https://www.linkedin.com/in/bekarys-askaruly-b21786267",
   telegram: "https://t.me/Bekarys_Askaruly",
   cv: "/CV_Bekarys_Erezhep.pdf",
+  cvRu: "/CV_Bekarys_Erezhep_RU.pdf",
 };
 
 const projects = [
@@ -33,7 +34,7 @@ const projects = [
     },
     text: [
       "Finds every building in a satellite image, pixel by pixel. I used the Massachusetts Buildings dataset, cut the 1500×1500 images into 256×256 patches with augmentation, and built a hybrid model: a pretrained ResNet encoder, the ASPP block from DeepLabV3+ and a U-Net-style decoder.",
-      "After 50 epochs the model reaches IoU 0.66 and Dice 0.79 on validation, and a mean IoU of 0.71 on the test images. A small Streamlit app runs the model on new images.",
+      "After 50 epochs the model reaches IoU 0.66 and Dice 0.79 on the validation set. A small Streamlit app runs the model on new images.",
     ],
     links: [{ label: "Code on GitHub", href: "https://github.com/Erezhep/satellite-image-segmentation" }],
   },
@@ -166,7 +167,8 @@ const experience = [
     where: "Remote",
     dates: "Jan – May 2026",
     points: [
-      "Trained and evaluated classification, regression and ensemble models in scikit-learn and deep learning models in PyTorch.",
+      "Built a language detection model for email text, so the language of each message is identified automatically across hundreds to thousands of emails instead of by hand.",
+      "Trained and evaluated classification, regression and ensemble models in scikit-learn and PyTorch within the 390-hour Tech Orda program.",
       "Prepared image datasets for computer vision tasks and automated preprocessing in Python.",
     ],
   },
@@ -176,8 +178,8 @@ const experience = [
     where: "Astana",
     dates: "Nov 2024 – present",
     points: [
-      "Prepare school students for the NIS, UNT and BIL entrance exams.",
-      "Track results in Excel and Power BI to find weak topics and adapt lessons.",
+      "Teach mathematics to groups of school students and prepare them for the NIS, UNT and BIL entrance exams.",
+      "Run regular short tests on past topics and give students feedback on their mistakes.",
     ],
   },
   {
@@ -218,7 +220,7 @@ const certificates = [
 
 const skills = [
   { group: "Machine learning", items: "PyTorch, scikit-learn, CNNs (U-Net, DeepLabV3+), image segmentation, feature engineering, model evaluation" },
-  { group: "Data", items: "Python, SQL, PostgreSQL, Pandas, NumPy, Power BI" },
+  { group: "Data", items: "Python, SQL, PostgreSQL, Pandas, NumPy, Excel" },
   { group: "Apps and tools", items: "Flask, Streamlit, REST APIs, LLM APIs (Claude), Docker, Linux, Git" },
   { group: "Languages", items: "Kazakh (native), Russian (fluent), English (B1, IELTS Academic in December 2026)" },
 ];
@@ -251,9 +253,9 @@ export default function App() {
           <div className="hero-text">
             <h1 className="name">Bekarys<br />Erezhep</h1>
             <p className="lead">
-              Machine learning engineer in Astana. I work on computer vision and
-              tabular data in PyTorch and scikit-learn, from raw data to a model
-              someone can actually use.
+              Machine learning engineer in Astana. I work on computer vision, text
+              and tabular data in PyTorch and scikit-learn, from raw data to a
+              model someone can actually use.
             </p>
             <p className="intro">
               Master's student and researcher in Applied AI at Astana IT
@@ -267,7 +269,8 @@ export default function App() {
               <li><a href={links.github}>GitHub</a></li>
               <li><a href={links.linkedin}>LinkedIn</a></li>
               <li><a href={links.telegram}>Telegram</a></li>
-              <li><a href={links.cv} download>Download CV (PDF)</a></li>
+              <li><a href={links.cv} download>CV in English (PDF)</a></li>
+              <li><a href={links.cvRu} download lang="ru" hrefLang="ru">Резюме на русском (PDF)</a></li>
             </ul>
           </div>
           <figure className="portrait">
